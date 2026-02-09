@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wonders of Space | Satya Bharadwaj</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cosmic-black: #0a0e27;
+            --deep-space: #1a1f3a;
+            --nebula-purple: #6b4ce6;
+            --star-white: #e8eaf6;
+            --cosmic-blue: #00d4ff;
+            --mars-red: #ff4757;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cosmic-black);
+            color: var(--star-white);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Animated background */
+        .starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(180deg, #0a0e27 0%, #1a1f3a 50%, #2a1f4a 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(107, 76, 230, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 6s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.5; }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #00d4ff, #6b4ce6, #ff4757);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            color: #c7d3e8;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1.5s ease-out 0.3s backwards;
+        }
+
+        .author {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--cosmic-blue);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1.5s ease-out 0.6s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Content Section */
+        .content {
+            margin-top: 4rem;
+        }
+
+        .intro-text {
+            font-size: 1.3rem;
+            color: #c7d3e8;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 5rem;
+            line-height: 2;
+        }
+
+        /* Image Gallery Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin: 4rem 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(26, 31, 58, 0.6);
+            border: 1px solid rgba(107, 76, 230, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--cosmic-blue);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 1.5rem;
+            background: rgba(10, 14, 39, 0.9);
+        }
+
+        .gallery-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--cosmic-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-description {
+            font-size: 1rem;
+            color: #c7d3e8;
+            line-height: 1.6;
+        }
+
+        /* Featured Section */
+        .featured {
+            background: linear-gradient(135deg, rgba(107, 76, 230, 0.2), rgba(0, 212, 255, 0.2));
+            border-radius: 30px;
+            padding: 4rem 3rem;
+            margin: 6rem 0;
+            text-align: center;
+        }
+
+        .featured h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--star-white);
+            margin-bottom: 2rem;
+        }
+
+        .featured-image {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 2rem auto;
+            display: block;
+            border: 2px solid rgba(0, 212, 255, 0.5);
+        }
+
+        .featured-text {
+            font-size: 1.2rem;
+            color: #c7d3e8;
+            max-width: 800px;
+            margin: 2rem auto;
+            line-height: 1.9;
+        }
+
+        /* Quote */
+        .quote {
+            background: rgba(26, 31, 58, 0.6);
+            border-left: 4px solid var(--cosmic-blue);
+            padding: 3rem;
+            margin: 5rem 0;
+            border-radius: 10px;
+        }
+
+        .quote-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--star-white);
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-author {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: var(--cosmic-blue);
+            text-align: right;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 6rem;
+            background: rgba(10, 14, 39, 0.9);
+            border-top: 1px solid rgba(107, 76, 230, 0.3);
+        }
+
+        .footer-text {
+            font-family: 'Orbitron', sans-serif;
+            color: #c7d3e8;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-author {
+            font-size: 1.3rem;
+            color: var(--cosmic-blue);
+            margin-top: 1rem;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            header {
+                padding: 4rem 1rem 2rem;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .featured {
+                padding: 3rem 1.5rem;
+            }
+
+            .featured-image {
+                height: 250px;
+            }
+        }
+
+        /* Loading animation */
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="starfield" id="starfield"></div>
+
+    <header>
+        <h1>THE WONDERS OF SPACE</h1>
+        <p class="subtitle">Exploring the Infinite Universe</p>
+        <p class="author">By Satya Bharadwaj</p>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <p class="intro-text">
+                Space, the final frontier. An infinite expanse of mystery, beauty, and wonder that has 
+                captivated humanity since the dawn of time. From distant galaxies to breathtaking nebulae, 
+                the cosmos reveals its secrets through stunning imagery and scientific discovery.
+            </p>
+
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/800/300?random=1" alt="Nebula in space">
+                    <div class="gallery-caption">
+                        <h3 class="gallery-title">Cosmic Nebulae</h3>
+                        <p class="gallery-description">
+                            Stellar nurseries where new stars are born from clouds of gas and dust, 
+                            painted in brilliant colors across the cosmic canvas.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/800/300?random=2" alt="Galaxy spiral">
+                    <div class="gallery-caption">
+                        <h3 class="gallery-title">Spiral Galaxies</h3>
+                        <p class="gallery-description">
+                            Magnificent cosmic structures containing billions of stars, spinning through 
+                            space in elegant spiraling patterns.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/800/300?random=3" alt="Starry night sky">
+                    <div class="gallery-caption">
+                        <h3 class="gallery-title">Night Sky Wonders</h3>
+                        <p class="gallery-description">
+                            The Milky Way stretches across our night sky, a river of stars reminding us 
+                            of our place in the universe.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/800/300?random=4" alt="Planet Earth from space">
+                    <div class="gallery-caption">
+                        <h3 class="gallery-title">Our Blue Marble</h3>
+                        <p class="gallery-description">
+                            Earth, our home planet, floating in the vastness of space—a precious oasis 
+                            of life in the cosmic desert.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/800/300?random=5" alt="Moon surface">
+                    <div class="gallery-caption">
+                        <h3 class="gallery-title">Lunar Landscapes</h3>
+                        <p class="gallery-description">
+                            The Moon's cratered surface tells stories of billions of years, our closest 
+                            celestial neighbor and stepping stone to the stars.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/800/300?random=6" alt="Rocket launch">
+                    <div class="gallery-caption">
+                        <h3 class="gallery-title">Journey to the Stars</h3>
+                        <p class="gallery-description">
+                            Humanity's vessels pierce through Earth's atmosphere, carrying our dreams 
+                            and ambitions into the great beyond.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="featured">
+                <h2>The Beauty of the Cosmos</h2>
+                <img src="https://picsum.photos/1200/400?random=7" 
+                     alt="Milky Way galaxy" 
+                     class="featured-image">
+                <p class="featured-text">
+                    Every night, the universe puts on a spectacular show. Countless stars, distant galaxies, 
+                    and celestial phenomena dance across the cosmic stage, reminding us of the infinite 
+                    possibilities that exist beyond our world. Through the lens of modern telescopes and 
+                    space missions, we've captured breathtaking images that reveal the universe's true 
+                    magnificence—from swirling galaxies millions of light-years away to the intricate 
+                    details of planetary surfaces in our own solar system.
+                </p>
+            </div>
+
+            <div class="quote">
+                <p class="quote-text">
+                    "The cosmos is within us. We are made of star-stuff. We are a way for the universe 
+                    to know itself."
+                </p>
+                <p class="quote-author">— Carl Sagan</p>
+            </div>
+
+            <p style="font-size: 1.2rem; color: #c7d3e8; text-align: center; margin-top: 4rem; line-height: 1.9;">
+                As we continue to explore the cosmos, each discovery brings new questions and deeper wonder. 
+                The images captured by our telescopes and spacecraft not only advance our scientific 
+                understanding but also inspire us to dream bigger, reach further, and never stop asking 
+                "what if?" The universe awaits, infinite and magnificent, ready to reveal its secrets 
+                to those brave enough to look up and wonder.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footer-text">EXPLORING THE INFINITE COSMOS</p>
+        <p class="footer-author">Created by Satya Bharadwaj</p>
+        <p style="margin-top: 2rem; color: #c7d3e8; font-size: 0.9rem;">
+            © 2026 The Wonders of Space
+        </p>
+    </footer>
+
+    <script>
+        // Generate animated starfield
+        const starfield = document.getElementById('starfield');
+        const numberOfStars = 150;
+
+        for (let i = 0; i < numberOfStars; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            
+            const size = Math.random() * 3;
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            const delay = Math.random() * 3;
+            
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = x + '%';
+            star.style.top = y + '%';
+            star.style.animationDelay = delay + 's';
+            
+            starfield.appendChild(star);
+        }
+
+        // Fade in animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.gallery-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
